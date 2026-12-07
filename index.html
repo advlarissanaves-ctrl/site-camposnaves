@@ -75,7 +75,7 @@ nav .links a:hover,nav .links a:focus-visible{color:#F6DCD2}
 .area h3{font-size:22px;margin:14px 0 6px}
 .area p{margin:0;font-size:15.5px;color:var(--mut)}
 .area.dest{background:var(--r);border-color:var(--r);text-decoration:none;display:block}.area.dest h3{color:#fff}.area.dest p{color:#C9D2F0}.area.dest svg{stroke:#E2B2A3}
-@media(min-width:900px){#gradeAreas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){#gradeAreas{grid-template-columns:repeat(3,minmax(0,1fr))}#gradeAreas .area:last-child:nth-child(3n+1){grid-column:2}}
 .familia{margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:#fff;border:1px solid #E6D8C9;border-left:3px solid #C48E7F;padding:22px 26px;border-radius:4px}
 .familia h3{font-size:22px;margin:0 0 4px}.familia p{margin:0;color:var(--mut);font-size:15.5px;max-width:60ch}
 .btn.az2{border:1px solid var(--r);color:var(--r);background:transparent}
@@ -247,9 +247,11 @@ const ic={
  prev:'<path d="M12 3l8 4v5c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V7z"/><path d="M9 12l2 2 4-4"/>',
  adm:'<path d="M3 21h18"/><path d="M5 21V10"/><path d="M19 21V10"/><path d="M9 21V10"/><path d="M15 21V10"/><path d="M2 10l10-6 10 6z"/>',
  emp:'<path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/>',
+ autista:'<path d="M12 12c-2-2.7-3.6-4-5.5-4a4 4 0 0 0 0 8c1.9 0 3.5-1.3 5.5-4zm0 0c2 2.7 3.6 4 5.5 4a4 4 0 0 0 0-8c-1.9 0-3.5 1.3-5.5 4z"/>',
  edu:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v6"/>'};
 const areas=[
  {k:'edu',t:'Direito da Educação',r:'Núcleo próprio para profissionais, instituições de ensino e entidades da educação.',d:'Atuação dedicada a pedagogos, professores, escolas e associações da área.',i:['Piso salarial, carreira e progressão','Aposentadoria do magistério','Processos administrativos disciplinares','Cobrança de mensalidades e contratos escolares','Defesa trabalhista de escolas','Assessoria a associações e ações coletivas'],link:['#educacao','Conhecer o núcleo']},
+ {k:'autista',t:'Direito do Autista',r:'Garantia dos direitos da pessoa com TEA na escola, na saúde e na assistência.',d:'Orientação e atuação para famílias de pessoas com Transtorno do Espectro Autista (TEA), com base na Lei Berenice Piana (Lei 12.764/2012), na Lei Brasileira de Inclusão e no ECA.',i:['Matrícula sem recusa nem cobrança extra na escola','Acompanhante especializado e atendimento educacional especializado','Plano de saúde: cobertura de terapias (ABA e outras)','Medicamentos e tratamentos pelo SUS','Benefício assistencial (BPC/LOAS) e isenções','Carteira de identificação (CIPTEA) e prioridades']},
  {k:'civil',t:'Civil e contratos',r:'Contratos, cobranças, indenizações e responsabilidade civil.',d:'Prevenção e solução de conflitos nas relações do dia a dia, entre pessoas e empresas.',i:['Elaboração e revisão de contratos','Cobranças e execuções','Indenizações por danos materiais e morais','Notificações extrajudiciais','Locação e questões de imóveis','Acordos e mediação']},
  {k:'familia',t:'Família e Sucessões',r:'Divórcio, pensão, guarda, inventário e planejamento patrimonial.',d:'Atendida pela advogada Larissa Naves, que tem um site próprio para a área.',i:['Divórcio e dissolução de união estável','Pensão alimentícia','Guarda e convivência','Inventário e partilha','Pacto antenupcial e regime de bens','Planejamento patrimonial e sucessório'],link:['https://larissanavesadvocacia.com.br','Acessar o site de Família e Sucessões',true]},
  {k:'consumo',t:'Consumidor',r:'Cobranças indevidas, bancos, planos de saúde, compras e serviços.',d:'Defesa de quem foi prejudicado por empresas, bancos e prestadores de serviço.',i:['Cobranças e descontos indevidos','Negativação indevida','Planos de saúde: negativas e reajustes','Problemas com bancos e cartões','Produtos com defeito e serviços mal prestados','Voos, viagens e compras on-line']},
@@ -286,7 +288,8 @@ const grupos=[
   ['Contratos educacionais','Contrato de matrícula, regimento e políticas internas.'],
   ['Proteção de dados','Adequação à LGPD no tratamento de dados de alunos e famílias.'],
   ['Assessoria preventiva','Orientação contínua para decisões do dia a dia da gestão.'],
-  ['Relação com famílias','Notificações, mediação e respostas a reclamações.']]},
+  ['Relação com famílias','Notificações, mediação e respostas a reclamações.'],
+  ['Inclusão e alunos com TEA','Matrícula, adaptações, acompanhante e plano educacional individualizado, conforme a Lei 12.764/2012 e a LBI.']]},
  {id:'entidades',tab:'Associações e entidades',quem:'Para associações, sindicatos e entidades que representam profissionais da educação.',nota:'A entidade contrata a assessoria para si e decide, pauta a pauta, as atuações coletivas em defesa da categoria.',itens:[
   ['Assessoria institucional','Reuniões com a diretoria, pareceres e manifestações oficiais.'],
   ['Ações coletivas','Análise de viabilidade, mandado de segurança coletivo e ações em nome da categoria.'],
