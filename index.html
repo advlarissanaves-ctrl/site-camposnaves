@@ -75,10 +75,19 @@ nav .links a:hover,nav .links a:focus-visible{color:#F6DCD2}
 .area h3{font-size:22px;margin:14px 0 6px}
 .area p{margin:0;font-size:15.5px;color:var(--mut)}
 .area.dest{background:var(--r);border-color:var(--r);text-decoration:none;display:block}.area.dest h3{color:#fff}.area.dest p{color:#C9D2F0}.area.dest svg{stroke:#E2B2A3}
-@media(min-width:1100px){.area.dest{grid-column:span 2}}
+@media(min-width:900px){#gradeAreas{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .familia{margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:#fff;border:1px solid #E6D8C9;border-left:3px solid #C48E7F;padding:22px 26px;border-radius:4px}
 .familia h3{font-size:22px;margin:0 0 4px}.familia p{margin:0;color:var(--mut);font-size:15.5px;max-width:60ch}
 .btn.az2{border:1px solid var(--r);color:var(--r);background:transparent}
+button.area{font:inherit;text-align:left;cursor:pointer;color:inherit;width:100%}
+button.area[aria-expanded=true]{border-color:#C48E7F;box-shadow:0 0 0 1px #C48E7F}
+.area .mais{display:block;margin-top:10px;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--ro)}
+.area.dest .mais{color:#E9B8BF}
+#detalhe{margin-top:22px;background:#fff;border:1px solid #E6D8C9;border-left:3px solid #C48E7F;border-radius:4px;padding:clamp(22px,3vw,34px)}
+#detalhe[hidden]{display:none}
+#detalhe h3{font-size:28px;margin:0 0 6px}#detalhe p{color:var(--mut);margin:0 0 12px;max-width:70ch}
+#detalhe ul{columns:2 260px;column-gap:32px;padding-left:1.1em;margin:0 0 18px}#detalhe li{margin:4px 0;break-inside:avoid}
+#detalhe .acts{display:flex;gap:12px;flex-wrap:wrap}
 /* núcleo */
 .nucleo{background:var(--rd);color:#E3E7F6;position:relative;overflow:hidden}
 .nucleo h2{color:#fff}
@@ -113,6 +122,9 @@ textarea{min-height:110px;resize:vertical}
 .aviso{font-size:13px;color:var(--mut);margin:0}
 #saida{display:none;background:var(--iv);border-left:3px solid #C48E7F;padding:14px 16px;font-size:15px}
 #saida.on{display:block}
+.flutua{position:fixed;right:18px;bottom:18px;z-index:9;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;background:var(--foil);color:#0F2163;font:600 15px Jost,sans-serif;text-decoration:none;box-shadow:0 12px 28px -10px rgba(15,33,99,.55)}
+.flutua:focus-visible{outline:2px solid #1A3494;outline-offset:3px}
+@media(max-width:600px){.flutua{right:12px;bottom:12px;left:12px;justify-content:center}footer{padding-bottom:70px}}
 /* rodapé */
 footer{background:var(--rd);color:#AEB8E0;text-align:center;font-size:14px}
 footer .onda{margin:0 0 -1px;width:100%;height:60px;background:var(--iv)}
@@ -126,8 +138,8 @@ footer p{margin:6px auto;max-width:70ch}
 <body>
 <nav><div class="in">
   <a class="brand" href="#inicio"><svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><use href="#mono"/></svg><span class="foil">CAMPOS NAVES</span></a>
-  <div class="links"><a href="#escritorio">O escritório</a><a href="#areas">Áreas</a><a href="#educacao">Direito da Educação</a><a href="#atendimento">Atendimento</a><a href="#contato">Contato</a></div>
-  <a class="btn ln" href="https://wa.me/5591986359017" target="_blank" rel="noopener">WhatsApp</a>
+  <div class="links"><a href="#escritorio">O escritório</a><a href="#areas">Áreas</a><a href="#educacao">Direito da Educação</a><a href="#atendimento">Atendimento</a><a href="artigos.html">Artigos</a><a href="#contato">Contato</a></div>
+  <a class="btn ro" href="https://wa.me/5591986359017?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20a%20Campos%20Naves%20Advocacia." target="_blank" rel="noopener">Agendar consulta</a>
 </div></nav>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -144,7 +156,7 @@ footer p{margin:6px auto;max-width:70ch}
   <div class="ctr"><div class="orn"><i></i><b></b><i></i></div></div>
   <div class="sub">ADVOCACIA E CONSULTORIA JURÍDICA</div>
   <p class="lead" style="margin-top:26px">Atuação em diversas áreas do Direito, com um núcleo dedicado ao Direito da Educação: pedagogos, professores, escolas e associações da área.</p>
-  <div class="acts"><a class="btn ro" href="#contato">Agendar uma conversa</a><a class="btn ln" href="#educacao">Conhecer o núcleo de Educação</a></div>
+  <div class="acts"><a class="btn ro" href="https://wa.me/5591986359017?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20a%20Campos%20Naves%20Advocacia." target="_blank" rel="noopener">Agendar consulta</a><a class="btn ln" href="#educacao">Conhecer o núcleo de Educação</a></div>
   <svg class="onda" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 360 80 720 0 1080 30 S 1440 40 1440 40 V70 H0z" fill="#FBF7F2"/><path d="M0 40 C 360 80 720 0 1080 30 S 1440 40 1440 40" fill="none" stroke="url(#g)" stroke-width="1.2"/></svg>
 </header>
 
@@ -173,12 +185,9 @@ footer p{margin:6px auto;max-width:70ch}
 <section class="band areas" id="areas"><div class="in">
   <h2>Áreas de atuação</h2>
   <div class="orn"><i></i><b></b><i></i></div>
-  <p class="lead">Consultoria para prevenir problemas e atuação judicial e administrativa quando o conflito já existe.</p>
+  <p class="lead">Consultoria para prevenir problemas e atuação judicial e administrativa quando o conflito já existe. Clique em uma área para ver o resumo.</p>
   <div class="grade" id="gradeAreas"></div>
-  <div class="familia">
-    <div><h3>Direito de Família e Sucessões</h3><p>Divórcio, pensão, guarda, inventário e planejamento patrimonial são atendidos pela advogada Larissa Naves no site próprio da área.</p></div>
-    <a class="btn az2" href="https://larissanavesadvocacia.com.br" target="_blank" rel="noopener">Ir para larissanavesadvocacia.com.br</a>
-  </div>
+  <div id="detalhe" hidden aria-live="polite"></div>
 </div></section>
 
 <section class="band nucleo" id="educacao">
@@ -220,6 +229,7 @@ footer p{margin:6px auto;max-width:70ch}
   </form>
 </div></section>
 
+<a class="flutua" href="https://wa.me/5591986359017?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20a%20Campos%20Naves%20Advocacia." target="_blank" rel="noopener" aria-label="Agendar consulta pelo WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M9 15l2 2 4-4"/></svg><span>Agendar consulta</span></a>
 <footer>
   <svg class="onda" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 360 0 720 60 1080 25 S 1440 30 1440 30 V60 H0z" fill="#0F2163"/><path d="M0 30 C 360 0 720 60 1080 25 S 1440 30 1440 30" fill="none" stroke="url(#g)" stroke-width="1.2"/></svg>
   <div class="in">
@@ -227,13 +237,14 @@ footer p{margin:6px auto;max-width:70ch}
     <div class="nm foil">CAMPOS NAVES</div>
     <p>Advocacia e Consultoria Jurídica · Direito da Educação · Núcleo Jurídico</p>
     <p>Larissa Naves, OAB/PA 36.540 · Belém/PA · <a href="https://instagram.com/cnadvocacia" target="_blank" rel="noopener" style="color:#E2B2A3">@cnadvocacia</a></p>
-    <p><a href="https://larissanavesadvocacia.com.br" target="_blank" rel="noopener" style="color:#E2B2A3">Direito de Família e Sucessões: larissanavesadvocacia.com.br</a> · <a href="privacidade.html" style="color:#E2B2A3">Política de privacidade</a></p>
+    <p><a href="https://larissanavesadvocacia.com.br" target="_blank" rel="noopener" style="color:#E2B2A3">Direito de Família e Sucessões: larissanavesadvocacia.com.br</a> · <a href="artigos.html" style="color:#E2B2A3">Artigos</a> · <a href="privacidade.html" style="color:#E2B2A3">Política de privacidade</a></p>
     <p style="font-size:12.5px;opacity:.8;margin-top:16px">Conteúdo de caráter informativo, conforme o Código de Ética e Disciplina da OAB e o Provimento 205/2021 do Conselho Federal.</p>
   </div>
 </footer>
 
 <script>
 {
+const AG='https://wa.me/5591986359017?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta%20com%20a%20Campos%20Naves%20Advocacia.';
 const ic={
  civil:'<path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5"/><path d="M8 13h8"/><path d="M8 17h5"/>',
  consumo:'<path d="M3 4h2l2.5 11h11L21 7H6.5"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
@@ -243,14 +254,28 @@ const ic={
  emp:'<path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/>',
  edu:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v6"/>'};
 const areas=[
- ['civil','Civil e contratos','Elaboração e revisão de contratos, cobranças, indenizações e responsabilidade civil.'],
- ['consumo','Consumidor','Cobranças indevidas, problemas com bancos, planos de saúde, compras e serviços.'],
- ['trab','Trabalhista','Orientação e defesa de empregados e empregadores, inclusive escolas.'],
- ['prev','Previdenciário','Aposentadorias, revisões e benefícios, com atenção às regras do magistério.'],
- ['adm','Administrativo e servidores','Direitos de servidores públicos, processos administrativos, concursos e editais.'],
- ['emp','Empresarial','Rotina jurídica de pequenas e médias empresas, contratos e prevenção de conflitos.'],
- ['edu','Direito da Educação','Núcleo próprio para profissionais, instituições de ensino e entidades da educação.']];
-document.getElementById('gradeAreas').innerHTML=areas.map(a=>a[0]=='edu'?`<a class="area dest" href="#educacao"><svg viewBox="0 0 24 24">${ic[a[0]]}</svg><h3>${a[1]}</h3><p>${a[2]} Conheça o núcleo.</p></a>`:`<div class="area"><svg viewBox="0 0 24 24">${ic[a[0]]}</svg><h3>${a[1]}</h3><p>${a[2]}</p></div>`).join('');
+ {k:'edu',t:'Direito da Educação',r:'Núcleo próprio para profissionais, instituições de ensino e entidades da educação.',d:'Atuação dedicada a pedagogos, professores, escolas e associações da área.',i:['Piso salarial, carreira e progressão','Aposentadoria do magistério','Processos administrativos disciplinares','Cobrança de mensalidades e contratos escolares','Defesa trabalhista de escolas','Assessoria a associações e ações coletivas'],link:['#educacao','Conhecer o núcleo']},
+ {k:'civil',t:'Civil e contratos',r:'Contratos, cobranças, indenizações e responsabilidade civil.',d:'Prevenção e solução de conflitos nas relações do dia a dia, entre pessoas e empresas.',i:['Elaboração e revisão de contratos','Cobranças e execuções','Indenizações por danos materiais e morais','Notificações extrajudiciais','Locação e questões de imóveis','Acordos e mediação']},
+ {k:'familia',t:'Família e Sucessões',r:'Divórcio, pensão, guarda, inventário e planejamento patrimonial.',d:'Atendida pela advogada Larissa Naves, que tem um site próprio para a área.',i:['Divórcio e dissolução de união estável','Pensão alimentícia','Guarda e convivência','Inventário e partilha','Pacto antenupcial e regime de bens','Planejamento patrimonial e sucessório'],link:['https://larissanavesadvocacia.com.br','Ir para larissanavesadvocacia.com.br',true]},
+ {k:'consumo',t:'Consumidor',r:'Cobranças indevidas, bancos, planos de saúde, compras e serviços.',d:'Defesa de quem foi prejudicado por empresas, bancos e prestadores de serviço.',i:['Cobranças e descontos indevidos','Negativação indevida','Planos de saúde: negativas e reajustes','Problemas com bancos e cartões','Produtos com defeito e serviços mal prestados','Voos, viagens e compras on-line']},
+ {k:'trab',t:'Trabalhista',r:'Orientação e defesa de empregados e empregadores, inclusive escolas.',d:'Atuação para trabalhadores e para empresas, com foco em prevenção e defesa.',i:['Verbas rescisórias e horas extras','Assédio moral','Defesa de empresas e escolas em reclamações','Revisão de rotinas e contratos de trabalho','Acordos trabalhistas','Orientação preventiva ao empregador']},
+ {k:'prev',t:'Previdenciário',r:'Aposentadorias, revisões e benefícios, com atenção às regras do magistério.',d:'Planejamento e pedidos de benefícios no INSS e nos regimes próprios de servidores.',i:['Planejamento de aposentadoria','Aposentadoria do professor','Revisão de benefícios','Auxílios por incapacidade','Pensão por morte','Benefício assistencial (BPC/LOAS)']},
+ {k:'trib',t:'Tributário',r:'Orientação sobre impostos, defesa em cobranças fiscais e regularização.',d:'Apoio a pessoas, profissionais e empresas na relação com o Fisco.',i:['Defesa em execuções fiscais','Parcelamentos e regularização de débitos','Restituição de tributos pagos indevidamente','Impugnações e recursos administrativos','Orientação tributária para pequenas empresas e escolas','Isenções e imunidades']},
+ {k:'adm',t:'Administrativo e servidores',r:'Direitos de servidores públicos, processos administrativos, concursos e editais.',d:'Atuação na relação com a administração pública.',i:['Direitos e vantagens de servidores','Processos administrativos disciplinares','Concursos públicos e nomeação','Licitações e contratos públicos','Recursos administrativos','Mandados de segurança']},
+ {k:'emp',t:'Empresarial',r:'Rotina jurídica de pequenas e médias empresas, contratos e prevenção.',d:'Apoio jurídico contínuo para quem empreende.',i:['Abertura e alteração de empresas','Contratos com clientes e fornecedores','Acordos de sócios','Proteção de dados (LGPD)','Recuperação de créditos','Assessoria jurídica mensal']}];
+ic.familia='<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M12 20v-5"/><circle cx="12" cy="12.5" r="1.6"/>';
+ic.trib='<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h2"/><path d="M12 11h2"/><path d="M8 15h2"/><path d="M12 15h2"/><path d="M8 18h8"/>';
+const grade=document.getElementById('gradeAreas'),det=document.getElementById('detalhe');
+grade.innerHTML=areas.map((a,n)=>`<button type="button" class="area${a.k=='edu'?' dest':''}" aria-expanded="false" aria-controls="detalhe" data-n="${n}"><svg viewBox="0 0 24 24">${ic[a.k]}</svg><h3>${a.t}</h3><p>${a.r}</p><span class="mais">Ver resumo</span></button>`).join('');
+grade.addEventListener('click',e=>{const b=e.target.closest('button.area');if(!b)return;
+ const aberto=b.getAttribute('aria-expanded')=='true';
+ grade.querySelectorAll('button.area').forEach(x=>{x.setAttribute('aria-expanded','false');x.querySelector('.mais').textContent='Ver resumo'});
+ if(aberto){det.hidden=true;return}
+ const a=areas[+b.dataset.n];b.setAttribute('aria-expanded','true');b.querySelector('.mais').textContent='Fechar resumo';
+ const lk=a.link?(a.link[2]?`<a class="btn az2" href="${a.link[0]}" target="_blank" rel="noopener">${a.link[1]}</a>`:`<a class="btn az2" href="${a.link[0]}">${a.link[1]}</a>`):'';
+ det.innerHTML=`<h3>${a.t}</h3><p>${a.d}</p><ul>${a.i.map(x=>`<li>${x}</li>`).join('')}</ul><div class="acts"><a class="btn az" href="${AG}" target="_blank" rel="noopener">Agendar consulta</a>${lk}</div>`;
+ det.hidden=false;det.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+});
 
 const grupos=[
  {id:'pedagogos',tab:'Pedagogos e professores',quem:'Para quem está na sala de aula, na coordenação ou na gestão escolar.',nota:'Cada situação é analisada a partir dos documentos do caso, das leis do seu plano de carreira e da jurisprudência atual.',itens:[
@@ -277,7 +302,7 @@ tabs.innerHTML=grupos.map((g,i)=>`<button role="tab" id="t-${g.id}" aria-selecte
 function mostra(i){
  const g=grupos[i];
  tabs.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j==i));
- painel.innerHTML=`<div class="quem">${g.quem}<small>${g.nota}</small><div style="margin-top:22px"><a class="btn ro" href="#contato">Falar sobre o meu caso</a></div></div><ul class="itens">${g.itens.map(t=>`<li><b>${t[0]}</b><span>${t[1]}</span></li>`).join('')}</ul>`;
+ painel.innerHTML=`<div class="quem">${g.quem}<small>${g.nota}</small><div style="margin-top:22px"><a class="btn ro" href="${AG}" target="_blank" rel="noopener">Agendar consulta</a></div></div><ul class="itens">${g.itens.map(t=>`<li><b>${t[0]}</b><span>${t[1]}</span></li>`).join('')}</ul>`;
 }
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)mostra([...tabs.children].indexOf(b))});
 tabs.addEventListener('keydown',e=>{const bs=[...tabs.children],i=bs.findIndex(b=>b.getAttribute('aria-selected')=='true');if(e.key=='ArrowRight'||e.key=='ArrowLeft'){const n=(i+(e.key=='ArrowRight'?1:bs.length-1))%bs.length;mostra(n);bs[n].focus()}});
