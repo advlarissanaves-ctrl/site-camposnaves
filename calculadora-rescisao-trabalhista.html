@@ -75,9 +75,9 @@ a:focus-visible,.btn:focus-visible{outline:2px solid #D9A595;outline-offset:3px}
 <div class="campos">
 <label>Último salário bruto (R$)<input id="sal" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ex.: 2500"></label>
 <label>Data de admissão<input id="adm" type="date"></label>
-<label>Data de saída (último dia)<input id="sai" type="date"></label>
+<label>Último dia trabalhado<input id="sai" type="date"></label>
 <label>Tipo de saída<select id="tipo"><option value="sem">Demissão sem justa causa</option><option value="indireta">Rescisão indireta</option><option value="pedido">Pedido de demissão</option><option value="justa">Demissão por justa causa</option></select></label>
-<label>Aviso prévio<select id="aviso"><option value="ind">Indenizado (não trabalhado)</option><option value="trab">Trabalhado</option></select></label>
+<label>Aviso prévio<select id="aviso"><option value="ind">Indenizado (não trabalhado)</option><option value="trab">Trabalhado (informe o último dia do aviso)</option></select></label>
 <label>Saldo do FGTS (opcional)<input id="fgts" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Veja no app FGTS"></label>
 <label class="chk"><input id="venc" type="checkbox"> Tenho férias vencidas não tiradas</label>
 </div>
@@ -127,29 +127,34 @@ const addD=(dt,k)=>new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+k);
 const dias=(a,b)=>Math.round((b-a)/864e5)+1;
 function anos(adm,fim){let a=fim.getFullYear()-adm.getFullYear();if(fim<addM(adm,12*a))a--;return Math.max(a,0)}
 function meses13(adm,fim,ano){let n=0;for(let m=0;m<12;m++){const ini=new Date(ano,m,1),f=new Date(ano,m+1,0);const s=adm>ini?adm:ini,e=fim<f?fim:f;if(e>=s&&dias(s,e)>=15)n++}return n}
-function mesesFerias(adm,fim){let ini=addM(adm,12*anos(adm,fim));let k=0;while(addD(addM(ini,k+1),-1)<=fim)k++;const resto=dias(addM(ini,k),fim);if(resto>=15)k++;return Math.min(k,12)}
+function mesesDesde(ini,fim){let k=0;while(addD(addM(ini,k+1),-1)<=fim)k++;const resto=fim>=addM(ini,k)?dias(addM(ini,k),fim):0;if(resto>=15)k++;return k}
 document.getElementById('calcResc').onclick=()=>{
  const r=document.getElementById('resResc');
  const sal=parseFloat(document.getElementById('sal').value),a=document.getElementById('adm').value,s=document.getElementById('sai').value;
  if(!sal||!a||!s){r.classList.add('on');r.innerHTML='<p class="nao">Preencha salário, data de admissão e data de saída.</p>';return}
  const adm=D(a),sai=D(s);if(sai<adm){r.classList.add('on');r.innerHTML='<p class="nao">A data de saída deve ser depois da admissão.</p>';return}
- const tipo=document.getElementById('tipo').value,aviso=document.getElementById('aviso').value,venc=document.getElementById('venc').checked;
+ const tipo=document.getElementById('tipo').value,venc=document.getElementById('venc').checked;
+ const aviso=tipo==='indireta'?'ind':document.getElementById('aviso').value;
  const fgts=parseFloat(document.getElementById('fgts').value||0)||0;
  const semJusta=(tipo==='sem'||tipo==='indireta');
  const ano=anos(adm,sai);const diasAviso=Math.min(30+3*ano,90);
  const indeniza=semJusta&&aviso==='ind';
  const proj=indeniza?addD(sai,diasAviso):sai;
  const L=[];
- L.push(['Saldo de salário ('+sai.getDate()+' dias)',sal/30*Math.min(sai.getDate(),30)]);
+ const mesmoMes=adm.getFullYear()===sai.getFullYear()&&adm.getMonth()===sai.getMonth();
+ const ultimoDia=addD(sai,1).getDate()===1;
+ const dSaldo=mesmoMes?Math.min(sai.getDate()-adm.getDate()+1,30):(ultimoDia?30:Math.min(sai.getDate(),30));
+ L.push(['Saldo de salário ('+dSaldo+' dias)',sal/30*dSaldo]);
  if(indeniza)L.push(['Aviso prévio indenizado ('+diasAviso+' dias)',sal/30*diasAviso]);
  if(tipo!=='justa'){
   if(proj.getFullYear()>sai.getFullYear()){const a1=meses13(adm,new Date(sai.getFullYear(),11,31),sai.getFullYear());L.push(['13º salário de '+sai.getFullYear()+' ('+a1+'/12)',sal/12*a1])}
   const m13=meses13(adm,proj,proj.getFullYear());
   L.push(['13º salário de '+proj.getFullYear()+' ('+m13+'/12)',sal/12*m13]);
-  const mf=mesesFerias(adm,proj);
+  let mf=mesesDesde(addM(adm,12*ano),proj);
+  if(mf>=12){L.push(['Férias do período completado no aviso + 1/3',sal*4/3]);mf-=12}
   L.push(['Férias proporcionais + 1/3 ('+mf+'/12)',sal/12*mf*4/3]);
  }
- if(venc)L.push(['Férias vencidas + 1/3',sal*4/3]);
+ if(venc)L.push(['Férias vencidas + 1/3 (um período)',sal*4/3]);
  let base=fgts,est=false;
  if(semJusta){if(!base){const meses=Math.max((sai-adm)/2629746e3,0);base=sal*0.08*meses*13/12;est=true}
   L.push(['Multa de 40% do FGTS'+(est?' (estimada)':''),base*0.4])}
@@ -159,6 +164,9 @@ document.getElementById('calcResc').onclick=()=>{
  if(tipo==='pedido')notas+='<p>No pedido de demissão não há multa de 40%, saque do FGTS nem seguro-desemprego. Se o aviso não for cumprido, a empresa pode descontar até 30 dias de salário.</p>';
  if(tipo==='justa')notas+='<p>Na justa causa ficam só o saldo de salário e as férias vencidas. Se a justa causa foi injusta, ela pode ser revertida na Justiça.</p>';
  if(est)notas+='<p style="font-size:14px">A multa foi estimada com depósitos de 8% sobre o salário informado. Para o valor exato, consulte o extrato no app FGTS.</p>';
+ else if(semJusta)notas+='<p style="font-size:14px">A multa é calculada sobre todos os depósitos do contrato, inclusive valores já sacados (como no saque-aniversário) e os depósitos sobre as verbas da rescisão.</p>';
+ if(venc)notas+='<p style="font-size:14px">Se as férias vencidas já tinham passado do prazo para serem tiradas, elas são devidas em dobro (art. 137 da CLT).</p>';
+ if(tipo==="indireta")notas+='<p style="font-size:14px">Na rescisão indireta o aviso prévio é sempre indenizado.</p>';
  r.classList.add('on');
  r.innerHTML='<table>'+L.map(x=>'<tr><td>'+x[0]+'</td><td>'+fmt(x[1])+'</td></tr>').join('')+'<tr class="tot"><td>Total estimado (bruto)</td><td>'+fmt(tot)+'</td></tr></table>'+notas+'<p style="font-size:14px">Se você já recebeu parcelas do 13º no ano, elas são abatidas. Valores brutos, sem descontos de INSS e imposto de renda e sem médias de horas extras, comissões ou adicionais.</p><p class="avcalc"><strong>Atenção:</strong> simulação informativa, que não dispensa a consulta jurídica.</p>';
 };
