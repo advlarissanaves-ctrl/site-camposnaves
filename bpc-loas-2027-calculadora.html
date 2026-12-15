@@ -42,6 +42,7 @@ main ul,main ol{padding-left:1.2em}main li{margin:6px 0}
 .calc input:focus,.calc select:focus{outline:2px solid #2A4FC4;outline-offset:1px}
 .calc .chk{flex-direction:row;align-items:center;gap:10px;font-weight:400}
 .calc .chk input{min-height:auto;width:20px;height:20px}
+.avcalc{font-size:14.5px;background:#EEF1FA;border-left:3px solid #1A3494;padding:10px 14px;border-radius:2px;color:#232838}
 .res{margin-top:18px;padding:18px 20px;border-radius:4px;background:#F5EDE3;display:none}
 .res.on{display:block}
 .res table{width:100%;border-collapse:collapse;font-size:15.5px}
@@ -86,7 +87,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid #D9A595;outline-offset:3px}
 <h2 id="calculadora">Calculadora de renda por pessoa</h2>
 <div class="calc" id="calc">
 <h3>Simule a renda da sua família</h3>
-<p style="font-size:15px;margin-top:0">Inclua todas as pessoas que moram na casa e a renda bruta mensal de cada uma. Os dados ficam só no seu aparelho.</p>
+<p style="font-size:15px;margin-top:0">Inclua todas as pessoas que moram na casa e a renda bruta mensal de cada uma. Os dados ficam só no seu aparelho.</p><p class="avcalc"><strong>Ferramenta informativa:</strong> o resultado é uma simulação e não dispensa a consulta jurídica. Cada caso depende de documentos e de uma análise individual.</p>
 <div class="campos"><label>Salário mínimo de referência<select id="sm"><option value="1743">2027 (previsão): R$ 1.743,00</option><option value="1621">2026: R$ 1.621,00</option></select></label>
 <label>Rendas que não entram na conta (R$)<input id="excl" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ex.: outro BPC na casa"></label></div>
 <div class="membros" id="membros"></div>
@@ -112,7 +113,7 @@ a:focus-visible,.btn:focus-visible{outline:2px solid #D9A595;outline-offset:3px}
 <h2 id="duvidas">Perguntas frequentes</h2><details><summary>Qual o valor do BPC em 2027?</summary><p>O BPC é igual ao salário mínimo. A previsão para 2027 é de R$ 1.743,00, a partir de janeiro. O valor oficial depende do decreto do governo federal.</p></details><details><summary>Qual o limite de renda do BPC em 2027?</summary><p>A renda familiar por pessoa deve ser de até 1/4 do salário mínimo. Com o mínimo previsto de R$ 1.743,00, o limite é de R$ 435,75 por pessoa.</p></details><details><summary>Quem recebe BPC tem 13º salário?</summary><p>Não. O BPC é um benefício assistencial e não paga 13º salário nem gera pensão por morte.</p></details><details><summary>Criança autista tem direito ao BPC?</summary><p>Pode ter, desde que a deficiência seja reconhecida na avaliação do INSS como impedimento de longo prazo e a família cumpra o critério de renda.</p></details><details><summary>O BPC de um idoso da casa entra no cálculo de renda de outro pedido?</summary><p>Não. O BPC ou a aposentadoria de até 1 salário mínimo de idoso ou pessoa com deficiência da mesma família não entram no cálculo (art. 20, § 14, da LOAS).</p></details>
 <div class="quadro"><strong>Precisa de ajuda com o seu caso?</strong> Conte o que aconteceu pelo WhatsApp. Fazemos a triagem, dizemos quais documentos separar e indicamos o caminho, com atuação em Belém e atendimento on-line em todo o Brasil.<br><a class="btn" href="https://wa.me/5591986359017?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Campos%20Naves%20Advocacia%20e%20gostaria%20de%20agendar%20uma%20consulta%20sobre%20Direito%20Previdenci%C3%A1rio.%20Assunto%3A%20BPC%2FLOAS." target="_blank" rel="noopener">Falar pelo WhatsApp</a></div>
 <h2>Outros guias</h2><div class="rel"><a href="golpe-do-pix-banco-devolve.html">Caí no golpe do Pix: o banco devolve?</a><a href="plano-de-saude-negou-cobertura.html">Plano de saúde negou: como conseguir liminar</a><a href="calculadora-rescisao-trabalhista.html">Calculadora de rescisão e rescisão indireta</a><a href="guias.html">Ver todos os guias</a></div>
-<p class="aviso">Conteúdo de caráter informativo, elaborado conforme as regras de publicidade da advocacia (Provimento 205/2021 do Conselho Federal da OAB). Não substitui a análise de um caso concreto e não representa promessa de resultado. Os cálculos são estimativas. Atualizado em dezembro de 2026.</p>
+<p class="aviso">Conteúdo de caráter informativo, elaborado conforme as regras de publicidade da advocacia (Provimento 205/2021 do Conselho Federal da OAB). Não substitui a análise de um caso concreto e não representa promessa de resultado. As ferramentas e calculadoras são informativas e não dispensam a consulta jurídica. Atualizado em dezembro de 2026.</p>
 </main>
 <footer>Campos Naves Advocacia e Consultoria Jurídica · Larissa Naves, OAB/PA 36.540 · Belém/PA · <a href="https://instagram.com/cnadvocacia" target="_blank" rel="noopener">@cnadvocacia</a><br><a href="guias.html">Guias práticos</a> · <a href="artigos.html">Artigos</a> · <a href="privacidade.html">Política de privacidade</a></footer>
 <script>
@@ -133,7 +134,7 @@ document.getElementById('calcBpc').onclick=()=>{
  let msg=pc<=lim?'<p class="ok">A renda por pessoa está dentro do limite de 1/4 do salário mínimo.</p><p>Pelo critério de renda, o requerente, em princípio, se enquadra. Ainda é preciso cumprir os outros requisitos (idade de 65 anos ou deficiência comprovada, CadÚnico atualizado e biometria).</p>'
   :(pc<=meio?'<p class="nao">A renda por pessoa passa de 1/4, mas não de 1/2 salário mínimo.</p><p>Nessa faixa, o INSS costuma negar, mas o STF e a Justiça Federal admitem provar a miserabilidade por outros meios, como gastos com remédios, fraldas, terapias e alimentação especial. Vale uma análise do caso.</p>'
   :'<p class="nao">A renda por pessoa está acima de 1/2 salário mínimo.</p><p>Pelo critério de renda, o pedido tende a ser negado. Ainda assim, confira se alguma renda pode ser excluída do cálculo, como outro BPC ou aposentadoria de 1 salário mínimo de idoso ou pessoa com deficiência da casa.</p>');
- r.innerHTML='<table><tr><td>Pessoas na casa</td><td>'+n+'</td></tr><tr><td>Renda total informada</td><td>'+fmt(total)+'</td></tr><tr><td>Rendas excluídas do cálculo</td><td>'+fmt(Math.min(ex,total))+'</td></tr><tr class="tot"><td>Renda por pessoa</td><td>'+fmt(pc)+'</td></tr><tr><td>Limite de 1/4 do salário mínimo</td><td>'+fmt(lim)+'</td></tr><tr><td>Referência de 1/2 salário mínimo</td><td>'+fmt(meio)+'</td></tr></table>'+msg;
+ r.innerHTML='<table><tr><td>Pessoas na casa</td><td>'+n+'</td></tr><tr><td>Renda total informada</td><td>'+fmt(total)+'</td></tr><tr><td>Rendas excluídas do cálculo</td><td>'+fmt(Math.min(ex,total))+'</td></tr><tr class="tot"><td>Renda por pessoa</td><td>'+fmt(pc)+'</td></tr><tr><td>Limite de 1/4 do salário mínimo</td><td>'+fmt(lim)+'</td></tr><tr><td>Referência de 1/2 salário mínimo</td><td>'+fmt(meio)+'</td></tr></table>'+msg+'<p class="avcalc"><strong>Atenção:</strong> simulação informativa, que não dispensa a consulta jurídica.</p>';
 };
 })();
 </script>
